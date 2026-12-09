@@ -151,6 +151,34 @@ dotnet test
 
 ---
 
+## Требования к окружению и технологии
+
+- **Платформа:** Windows 10 / 11 (x64)
+- **Стек:** C#, .NET 10, WPF, WinAPI, UI Automation, JSON
+- **Тестирование и CI:** xUnit 2.9.2, GitHub Actions
+- **Для сборки из исходников:** Git и **.NET SDK 10.x** (проверка версии: `dotnet --list-sdks`)
+
+## Структура репозитория
+
+- `SelfLock.sln` — решение .NET
+- `src/SelfLock.App/` — клиентское WPF-приложение, окна и службы Windows
+- `src/SelfLock.Core/` — ядро (правила, движок `RuleEngine`, сопоставление URL, JSON-хранилище)
+- `tests/SelfLock.Tests/` — модульные и регрессионные тесты xUnit (41 тест)
+- `docs/ТЕСТ-КЕЙСЫ.md` — чек-листы и тест-кейсы
+- `docs/screenshots/` — иллюстрации интерфейса
+- `.github/workflows/ci.yml` — CI-пайплайн (формат, сборка, тесты, публикация `SelfLock.exe`)
+- `tools/ci.ps1` — локальный аналог CI-пайплайна
+- `publish.bat` — скрипт локальной сборки переносимого `SelfLock.exe`
+
+## Команды проверки и тестирования
+
+```powershell
+dotnet restore SelfLock.sln
+dotnet format SelfLock.sln --verify-no-changes --no-restore
+dotnet build SelfLock.sln -c Release --no-restore
+dotnet test SelfLock.sln -c Release --no-build
+```
+
 ## 👥 Команда проекта
 
 **ПензГТУ**, Кафедра «Программирование»  
@@ -168,3 +196,9 @@ dotnet test
 <div align="center">
   <sub>2026</sub>
 </div>
+
+```text
+* **Задачи (Issues):** https://github.com/l-Mel-l/selflock/issues
+* **История интеграции (PR #26):** https://github.com/l-Mel-l/selflock/pull/26
+
+Учебный командный проект (2026), открытая лицензия не добавлялась.
